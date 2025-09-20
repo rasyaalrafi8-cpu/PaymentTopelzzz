@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Topelzz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e88e5, #0d47a1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #1565c0;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .payment-content {
+            padding: 25px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            background: #f5f9ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            background: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .payment-icon i {
+            font-size: 28px;
+            color: #1565c0;
+        }
+        
+        .payment-details h3 {
+            color: #1565c0;
+            margin-bottom: 5px;
+        }
+        
+        .payment-info {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .payment-info p {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .account-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1565c0;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            text-align: center;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 8px;
+        }
+        
+        .copy-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .copy-btn i {
+            margin-right: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #0d47a1;
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1565c0;
+        }
+        
+        .instructions h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: #333;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .account-number {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Payment Gateway</h1>
+            <p>Lakukan pembayaran melalui DANA</p>
+        </div>
+        
+        <div class="payment-content">
+            <div class="payment-method">
+                <div class="payment-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="payment-details">
+                    <h3>DANA</h3>
+                    <p>Transfer ke nomor DANA berikut</p>
+                </div>
+            </div>
+            
+            <div class="payment-info">
+                <p>Nomor DANA Tujuan:</p>
+                <div class="account-number" id="accountNumber">081266385747</div>
+                <p>Setelah transfer, harap screenshot bukti pembayaran dan kirim ke admin.</p>
+            </div>
+            
+            <button class="copy-btn" id="copyButton">
+                <i class="fas fa-copy"></i> Salin Nomor DANA
+            </button>
+            
+            <div class="instructions">
+                <h3>Cara Pembayaran:</h3>
+                <ol>
+                    <li>Buka aplikasi DANA di ponsel Anda</li>
+                    <li>Pilih menu "Kirim" atau "Transfer"</li>
+                    <li>Masukkan nomor DANA yang tertera di atas</li>
+                    <li>Masukkan jumlah pembayaran</li>
+                    <li>Konfirmasi dan masukkan PIN DANA Anda</li>
+                    <li>Screenshot bukti transfer dan kirim ke admin</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Payment Gateway. Jika mengalami kendala, hubungi customer service.</p>
+        </div>
+    </div>
+    
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i> Nomor DANA berhasil disalin!
+    </div>
+
+    <script>
+        document.getElementById('copyButton').addEventListener('click', function() {
+            const accountNumber = document.getElementById('accountNumber').textContent;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(accountNumber).then(function() {
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+                
+                // Hide message after 3 seconds
+                setTimeout(function() {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }).catch(function(err) {
+                console.error('Error copying text: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
